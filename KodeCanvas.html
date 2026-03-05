@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <canvas id="myCanvas" width="800" height="500"></canvas>
+<script>
+const c = document.getElementById("myCanvas");
+const ctx = c.getContext("2d");
+
+// Background gradient
+const grad = ctx.createLinearGradient(0, 0, c.width, 0);
+grad.addColorStop(0, "lightgreen");
+grad.addColorStop(1, "darkblue");
+
+ctx.fillStyle = grad;
+ctx.fillRect(0, 0, c.width, c.height);
+ctx.fillStyle = "white";
+
+// 1. Persegi
+ctx.fillRect(150, 200, 100, 100);
+
+// 2. Lingkaran 
+ctx.beginPath();
+ctx.arc(350, 250, 50, 0, 2 * Math.PI);
+ctx.fill();
+
+// 3. Segitiga 
+ctx.beginPath();
+ctx.moveTo(550, 300);
+ctx.lineTo(600, 200);
+ctx.lineTo(650, 300);
+ctx.closePath();
+ctx.fill();
+
+//  TEKS
+ctx.font = "bold 40px Arial";
+ctx.textAlign = "center";
+
+// Teks isi
+ctx.fillStyle = "white";
+ctx.fillText("Canvas Shapes", c.width / 2, 100);
+
+// Teks outline
+ctx.lineWidth = 2;
+ctx.strokeStyle = "black";
+ctx.strokeText("Canvas Shapes", c.width / 2, 100);
+</script>
+
+
+</body>
+</html>
